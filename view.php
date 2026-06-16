@@ -26,6 +26,7 @@ $count= mysqli_num_rows($result);
                 <th>Name</th>
                 <th>Roll</th>
                 <th>Dept</th>
+                <th>Operation</th>
             </tr>
             <?php
             while($row=mysqli_fetch_assoc($result)):
@@ -36,10 +37,15 @@ $count= mysqli_num_rows($result);
                 <td><?php echo $row["roll"]; ?> </td>
                 <td><?php echo $row["dept"]; ?> </td>
                 <td><?php echo $row["created_at"]; ?> </td>
+                <td><a href="edit.php?id=<?php echo $row["id"];?>">Update</a>
+                <a href="delete.php?id=<?php echo $row["id"];?>" onclick="return confirm('are you sure to delete?')">Delete</a>
+                </td>
             </tr>
             <?php endwhile; ?>
         </table>
         <?php endif; ?>
+
+        <?php mysqli_close($connection); ?>
     
 </body>
 </html>
